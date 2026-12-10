@@ -1,0 +1,32 @@
+{
+  "name": "حلقة وصل",
+  "short_name": "HalqatWasl",
+  "description": "بوابة التواصل القانوني ومتابعة القضايا للمحامين والموكلين",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1c30",
+  "theme_color": "#e08a2f",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/mV3mh0mZ/1796860173623-47a1d903bc7e4f0c9651061ec8889a3a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/mV3mh0mZ/1796860173623-47a1d903bc7e4f0c9651061ec8889a3a.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.ibb.co/mV3mh0mZ/1796860173623-47a1d903bc7e4f0c9651061ec8889a3a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
