@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="بوابة التواصل القانوني ومتابعة القضايا للمحامين والموكلين">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<title>حلقة وصل — بوابة التواصل القانوني</title>
+<meta name="theme-color" content="#0e1c30">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e1c30;--navy2:#16263d;--navy3:#1d3050;--orange:#e08a2f;--orange2:#c9761f;--orange-soft:#fdf1e3;--bg:#f4f6f9;--card:#fff;--ink:#1c2a3a;--muted:#7b8a9c;--green:#1f9d6b;--green-soft:#e6f6ef;--line:#e6ebf1;--red:#d94040}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--ink);padding-bottom:40px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 0 16px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(14,28,48,.25)}
+.hrow{display:flex;align-items:center;gap:10px}
+.logo{width:46px;overflow:hidden;height:46px;background:var(--orange);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.hname{font-size:20px;font-weight:800}
+.hsub{font-size:11.5px;color:#aebdd2}
+.badge{margin-right:auto;background:rgba(224,138,47,.18);border:1px solid var(--orange);color:var(--orange);font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:20px}
+.tabs{display:flex;gap:8px;margin-top:14px;position:relative}
+.tab{flex:1;border:none;cursor:pointer;padding:11px;border-radius:12px;font-weight:700;font-size:13.5px;background:var(--navy3);color:#cdd9ea;transition:.2s}
+.tab.active{background:var(--orange);color:#fff}
+.auth-box{background:var(--card);border-radius:18px;padding:24px;margin-top:20px;box-shadow:0 4px 20px rgba(20,40,70,.08)}
+.auth-box h2{text-align:center;font-size:22px;color:var(--navy);margin-bottom:6px}
+.auth-box .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:20px}
+.auth-tabs{display:flex;background:#f0f3f7;border-radius:12px;padding:4px;margin-bottom:18px}
+.auth-tab{flex:1;border:none;padding:10px;border-radius:10px;font-weight:700;font-size:13px;background:transparent;color:var(--muted);cursor:pointer}
+.auth-tab.active{background:var(--orange);color:#fff}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(20,40,70,.06)}
+.section-title{font-size:16px;font-weight:800;margin:22px 0 4px}
+.hint{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.banner{background:var(--orange-soft);border:1px solid #f3d9b8;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:14px;line-height:1.7}
+.banner .dot{color:var(--orange);font-weight:800}
+.file-top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.file-no{background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:9px}
+.file-stage{background:var(--green-soft);color:var(--green);font-size:11px;font-weight:700;padding:6px 12px;border-radius:9px}
+.file-title{font-size:17px;font-weight:800;margin-top:12px;line-height:1.5}
+.file-court{font-size:12.5px;color:var(--muted);margin-top:6px}
+.lawyer-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px}
+.lawyer-row .avatar{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-inline-start:auto}
+.lawyer-row .lbl{font-size:10.5px;color:var(--muted)}
+.lawyer-row .nm{font-size:13.5px;font-weight:800}
+.lawyer-row .rl{font-size:11px;color:var(--orange2);font-weight:700}
+.prog-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.prog-head .pct{color:var(--orange2)}
+.prog-bar{height:8px;background:#eef1f5;border-radius:10px;margin:10px 0 14px;overflow:hidden}
+.prog-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:10px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stage{border:1px solid var(--line);border-radius:11px;padding:9px 6px;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5}
+.stage.done{background:var(--green-soft);border-color:#bfe6d3;color:var(--green)}
+.stage.now{background:var(--orange-soft);border-color:#f0cfa4;color:var(--orange2)}
+.next{background:linear-gradient(150deg,var(--navy),var(--navy3));color:#fff;border-radius:16px;padding:16px;margin-top:14px}
+.next .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:20px}
+.pill.o{background:rgba(224,138,47,.2);color:var(--orange);border:1px solid var(--orange)}
+.pill.g{background:rgba(31,157,107,.2);color:#7fe0b6}
+.next h3{font-size:16px;font-weight:800;margin-top:10px}
+.next .line{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#c7d3e4;margin-top:8px}
+.note-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:11px;padding:11px 12px;font-size:12px;line-height:1.8;margin-top:12px}
+.note-box b{color:var(--orange)}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:var(--orange);color:#fff;font-weight:800;font-size:13.5px;padding:12px;border-radius:12px;margin-top:14px;transition:.2s}
+.btn:hover{background:var(--orange2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.min-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px;cursor:pointer;transition:.2s;background:#fff}
+.min-card:hover{border-color:var(--orange);box-shadow:0 4px 14px rgba(224,138,47,.15)}
+.min-top{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.min-top .t{font-weight:800;color:var(--navy)}
+.min-top .n{background:var(--orange-soft);color:var(--orange2);font-weight:800;padding:3px 10px;border-radius:8px}
+.min-body{background:#f8fafc;border:1px dashed #d7dfe8;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#41536b;line-height:1.8;margin-top:10px}
+.min-foot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:8px}
+.min-foot .stamp{color:var(--green);font-weight:700}
+.min-h{font-size:13.5px;font-weight:800;margin-top:10px}
+.min-date{font-size:11px;color:var(--muted)}
+.hear{border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hear .d{font-weight:800;font-size:13px}
+.hear .d b{color:var(--orange2)}
+.hear .ti{font-size:11.5px;color:var(--muted);margin-top:4px}
+.hear .in{font-size:10.5px;font-weight:700;background:var(--orange-soft);color:var(--orange2);padding:4px 10px;border-radius:8px;white-space:nowrap}
+.act{position:relative;padding-inline-start:18px;margin-top:14px}
+.act::before{content:"";position:absolute;right:4px;top:6px;bottom:-8px;width:2px;background:var(--line)}
+.act-item{position:relative;padding-bottom:14px}
+.act-item::before{content:"";position:absolute;right:-18px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--orange);border:2px solid #fff}
+.act-item .when{font-size:11px;color:var(--muted);font-weight:700}
+.act-item .what{font-size:12.5px;line-height:1.7;margin-top:2px}
+.fld{margin-top:12px}
+.fld label{font-size:11.5px;font-weight:700;color:#41536b;display:block;margin-bottom:5px}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;background:#fbfcfd}
+.fld textarea{min-height:80px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid rgba(224,138,47,.35);border-color:var(--orange)}
+footer{margin-top:26px;background:var(--navy);color:#cdd9ea;border-radius:18px;padding:18px;text-align:center;font-size:12px;line-height:2}
+footer .ph{font-size:18px;font-weight:800;color:var(--orange);direction:ltr;display:inline-block}
+footer a{color:var(--orange);text-decoration:none;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(10,20,35,.6);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.overlay.open{display:flex}
+.modal{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px;max-height:80vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.modal h3{font-size:16px;font-weight:800}
+.modal .sub{font-size:11.5px;color:var(--muted);margin:4px 0 12px}
+.toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:30px;font-size:12.5px;font-weight:700;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+.toast.show{opacity:1}
+.toast.err{background:var(--red)}
+.hidden{display:none}
+.loading{text-align:center;padding:30px;color:var(--muted)}
+.loading .spin{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logout-btn{background:transparent;border:1px solid var(--red);color:var(--red);padding:6px 12px;border-radius:8px;font-size:11px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="authScreen" class="wrap">
+  <header><div class="hrow"><div class="logo">🔗</div>
+    <div><div class="hname">حلقة وصل</div><div class="hsub">بوابة التواصل القانوني ومتابعة القضايا</div></div>
+  </div></header>
+  <div class="auth-box">
+    <h2>مرحباً بك 👋</h2>
+    <p class="sub">سجّل دخولك لمتابعة قضيتك أو إدارة مكتبك</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuth('login')">تسجيل الدخول</button>
+      <button class="auth-tab" onclick="switchAuth('register')">حساب جديد</button>
+    </div>
+    <div id="loginForm">
+      <div class="fld"><label>البريد الإلكتروني</label><input type="email" id="loginEmail" autocomplete="email" inputmode="email"></div>
+      <div class="fld"><label>كلمة المرور</label><input type="password" id="loginPass" autocomplete="current-password"></div>
+      <button class="btn" onclick="doLogin()">دخول</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <div class="fld"><label>الاسم الكامل</label><input type="text" id="regName"></div>
+      <div class="fld"><label>البريد الإلكتروني</label><input type="email" id="regEmail" autocomplete="email" inputmode="email"></div>
+      <div class="fld"><label>رقم الجوال</label><input type="tel" id="regPhone" autocomplete="tel" inputmode="tel"></div>
+      <div class="fld"><label>كلمة المرور (6 أحرف على الأقل)</label><input type="password" id="regPass" autocomplete="new-password"></div>
+      <div class="fld"><label>نوع الحساب</label>
+        <select id="regRole"><option value="client">موكل</option><option value="lawyer">محامي</option></select>
+      </div>
+      <button class="btn" onclick="doRegister()">إنشاء الحساب</button>
+    </div>
+  </div>
+  <footer>
+    <div>مكتب حلقة وصل للمحاماة والاستشارات القانونية</div>
+    للتواصل: <span class="ph"><a href="tel:+967772033510">772033510</a></span><br>
+    © 2026 حلقة وصل
+  </footer>
+</div>
+
+<main class="wrap hidden" id="viewClient"></main>
+<main class="wrap hidden" id="viewLawyer"></main>
+
+<footer class="hidden" id="mainFooter">
+  <div class="wrap">
+    <div style="font-weight:800;color:#fff;font-size:14px">مكتب حلقة وصل للمحاماة والاستشارات القانونية</div>
+    للتواصل: <span class="ph"><a href="tel:+967772033510">772033510</a></span><br>
+    © 2026 حلقة وصل
+  </div>
+</footer>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, collection, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAIABzYMfPGZNad8gQLWYc2Awzi4vr_oXo",
+  authDomain: "halqtwasl-4ab9e.firebaseapp.com",
+  databaseURL: "https://halqtwasl-4ab9e-default-rtdb.firebaseio.com",
+  projectId: "halqtwasl-4ab9e",
+  storageBucket: "halqtwasl-4ab9e.firebasestorage.app",
+  messagingSenderId: "23834284860",
+  appId: "1:23834284860:web:31576c1027abc1011e4439",
+  measurementId: "G-7DN890VKV1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const IMGBB_KEY = "93b172121028169b613e2a8c134044de";
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    if (userDoc.exists()) {
+      window.currentUser = { uid: user.uid, ...userDoc.data() };
+      showApp();
+    } else { toast("بيانات المستخدم غير موجودة", true); }
+  } else { showAuth(); }
+});
+
+window.doLogin = async () => {
+  const email = loginEmail.value.trim(), pass = loginPass.value;
+  if (!email || !pass) return toast("أدخل البريد وكلمة المرور", true);
+  try { await signInWithEmailAndPassword(auth, email, pass); toast("✔ تم تسجيل الدخول"); }
+  catch (e) { toast("خطأ: " + translateError(e.code), true); }
+};
+
+window.doRegister = async () => {
+  const name = regName.value.trim(), email = regEmail.value.trim(), phone = regPhone.value.trim(), pass = regPass.value, role = regRole.value;
+  if (!name || !email || !phone || !pass) return toast("أكمل جميع الحقول", true);
+  if (pass.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", true);
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await setDoc(doc(db, "users", cred.user.uid), { name, email, phone, role, createdAt: serverTimestamp() });
+    toast("✔ تم إنشاء الحساب");
+  } catch (e) { toast("خطأ: " + translateError(e.code), true); }
+};
+
+window.doLogout = async () => { await signOut(auth); toast("تم تسجيل الخروج"); };
+
+function translateError(code) {
+  const map = {
+    "auth/email-already-in-use":"البريد مسجل مسبقاً","auth/invalid-email":"بريد غير صحيح",
+    "auth/weak-password":"كلمة المرور ضعيفة","auth/user-not-found":"المستخدم غير موجود",
+    "auth/wrong-password":"كلمة المرور خاطئة","auth/invalid-credential":"بيانات الدخول غير صحيحة"
+  };
+  return map[code] || code;
+}
+
+function showAuth() {
+  authScreen.classList.remove("hidden"); viewClient.classList.add("hidden"); viewLawyer.classList.add("hidden"); mainFooter.classList.add("hidden");
+}
+function showApp() {
+  authScreen.classList.add("hidden"); mainFooter.classList.remove("hidden");
+  if (window.currentUser.role === "lawyer") { viewLawyer.classList.remove("hidden"); renderLawyer(); }
+  else { viewClient.classList.remove("hidden"); renderClient(); }
+}
+
+window.switchAuth = (mode) => {
+  document.querySelectorAll(".auth-tab").forEach((t,i)=>t.classList.toggle("active",(i===0&&mode==="login")||(i===1&&mode==="register")));
+  loginForm.classList.toggle("hidden", mode!=="login"); registerForm.classList.toggle("hidden", mode!=="register");
+};
+
+async function renderClient() {
+  const u = window.currentUser;
+  viewClient.innerHTML = `
+    <header><div class="wrap"><div class="hrow"><div class="logo">🔗</div>
+      <div><div class="hname">حلقة وصل</div><div class="hsub">مرحباً، ${u.name}</div></div>
+      <span class="badge">موكل</span></div>
+      <div class="tabs"><button class="tab active">ملفي القضائي</button>
+      <button class="logout-btn" style="position:absolute;left:0;top:0" onclick="doLogout()">خروج</button></div>
+    </div></header>
+    <div id="clientContent"><div class="loading"><div class="spin"></div>جاري التحميل...</div></div>`;
+  try {
+    const snap = await getDocs(query(collection(db, "cases"), where("clientEmail", "==", u.email)));
+    if (snap.empty) { clientContent.innerHTML = `<div class="card" style="margin-top:20px;text-align:center"><h3 style="color:var(--navy);margin-bottom:10px">لا توجد قضايا حالياً</h3><p style="color:var(--muted);font-size:13px">سيتم إضافة ملفك القضائي من قبل المحامي قريباً</p></div>`; return; }
+    renderClientCase(snap.docs[0].data(), snap.docs[0].id);
+  } catch (e) { clientContent.innerHTML = `<div class="card">خطأ في تحميل البيانات</div>`; }
+}
+
+function renderClientCase(c, caseId) {
+  clientContent.innerHTML = `
+    <div class="banner"><span class="dot">●</span> أنت تتصفح واجهة الموكل — تابع قضيتك ومحاضر الجلسات.</div>
+    <div class="card">
+      <div class="file-top"><span class="file-no">ملف رقم: ${c.fileNo||"—"}</span><span class="file-stage">${c.stage||"قيد النظر"}</span></div>
+      <div class="file-title">${c.title||"—"}</div>
+      <div class="file-court">🏛️ ${c.court||"—"}</div>
+      <div class="lawyer-row"><div><div class="lbl">المحامي الوكيل</div><div class="nm">${c.lawyerName||"—"}</div><div class="rl">محام ومستشار قانوني</div></div><div class="avatar">${(c.lawyerName||"؟").charAt(0)}</div></div>
+    </div>
+    <div class="card">
+      <div class="prog-head"><span>نسبة إنجاز مراحل التقاضي</span><span class="pct">${c.progress||0}%</span></div>
+      <div class="prog-bar"><span style="width:${c.progress||0}%"></span></div>
+      <div class="stages">${(c.stages||[]).map(s=>`<div class="stage ${s.status}">${s.name}${s.status==="done"?" ✓":""}</div>`).join("")}</div>
+    </div>
+    <div class="section-title">🖼️ محاضر الجلسات</div><div id="minutesList"><div class="hint">جاري التحميل...</div></div>
+    <div class="section-title">📅 الجلسات القادمة</div><div id="hearingsList"><div class="hint">جاري التحميل...</div></div>
+    <div class="section-title">🕐 سجل مجريات القضية</div><div class="card"><div class="act" id="activityList"><div class="hint">جاري التحميل...</div></div></div>`;
+  loadMinutes(caseId); loadHearings(caseId); loadActivity(caseId);
+}
+
+async function loadMinutes(caseId) {
+  const snap = await getDocs(query(collection(db,"cases",caseId,"minutes"), orderBy("date","desc")));
+  const list = document.getElementById("minutesList");
+  if (snap.empty) { list.innerHTML = `<div class="hint">لا توجد محاضر بعد</div>`; return; }
+  list.innerHTML = snap.docs.map((d,i)=>{ const m=d.data(); return `
+    <div class="min-card" onclick="openMinuteModal('${caseId}','${d.id}')">
+      <div class="min-top"><span class="t">محضر جلسة محكمة</span><span class="n">محضر رقم (${m.number||i+1})</span></div>
+      <div class="min-body">${m.body||""}<br><span class="stamp">✔ نسخة مصورة معتمدة</span></div>
+      <div class="min-h">${m.title||""}</div><div class="min-date">${m.date||""}</div></div>`; }).join("");
+}
+
+async function loadHearings(caseId) {
+  const snap = await getDocs(query(collection(db,"cases",caseId,"hearings"), orderBy("date","asc")));
+  const list = document.getElementById("hearingsList");
+  if (snap.empty) { list.innerHTML = `<div class="hint">لا توجد جلسات مجدولة</div>`; return; }
+  list.innerHTML = snap.docs.map(d=>{ const h=d.data(); return `<div class="hear"><div><div class="d"><b>${h.date||""}</b></div><div class="ti">${h.title||""} — ${h.time||""}<br>📍 ${h.room||""}</div></div><span class="in">${h.in||""}</span></div>`; }).join("");
+}
+
+async function loadActivity(caseId) {
+  const snap = await getDocs(query(collection(db,"cases",caseId,"activity"), orderBy("createdAt","desc")));
+  const list = document.getElementById("activityList");
+  if (snap.empty) { list.innerHTML = `<div class="hint">لا توجد أحداث</div>`; return; }
+  list.innerHTML = snap.docs.map(d=>{ const a=d.data(); return `<div class="act-item"><div class="when">${a.when||""}</div><div class="what">${a.what||""}</div></div>`; }).join("");
+}
+
+window.openMinuteModal = async (caseId, minId) => {
+  const m = (await getDoc(doc(db,"cases",caseId,"minutes",minId))).data();
+  openModal(`
+    <h3>محضر رقم (${m.number||"—"}) — ${m.title||""}</h3>
+    <div class="sub">${m.date||""}</div>
+    ${m.imageUrl?`<img src="${m.imageUrl}" style="width:100%;border-radius:10px;margin:10px 0">`:""}
+    <div class="min-body" style="font-size:13px">${m.body||""}</div>
+    <div class="min-foot"><span class="stamp">✔ نسخة مصورة معتمدة</span><span>ختم الدائرة</span></div>
+    <button class="btn ghost" onclick="closeModal()">إغلاق</button>`);
+};
+
+async function renderLawyer() {
+  const u = window.currentUser;
+  viewLawyer.innerHTML = `
+    <header><div class="wrap"><div class="hrow"><div class="logo">⚖️</div>
+      <div><div class="hname">حلقة وصل</div><div class="hsub">لوحة المحامي — ${u.name}</div></div>
+      <span class="badge">محامي</span></div>
+      <div class="tabs"><button class="tab active">إدارة القضايا</button>
+      <button class="logout-btn" style="position:absolute;left:0;top:0" onclick="doLogout()">خروج</button></div>
+    </div></header>
+    <div class="banner"><span class="dot">●</span> إضافة المحاضر والمواعيد هنا تظهر فوراً في واجهة الموكل.</div>
+    <div class="card">
+      <div class="min-h" style="margin-top:0">➕ إضافة قضية جديدة لموكل</div>
+      <div class="fld"><label>اسم الموكل</label><input id="cClientName"></div>
+      <div class="fld"><label>بريد الموكل (لربط حسابه)</label><input id="cClientEmail"></div>
+      <div class="fld"><label>رقم الملف</label><input id="cFileNo"></div>
+      <div class="fld"><label>عنوان القضية</label><input id="cTitle"></div>
+      <div class="fld"><label>المحكمة</label><input id="cCourt"></div>
+      <div class="fld"><label>المرحلة الحالية</label><input id="cStage"></div>
+      <div class="fld"><label>نسبة الإنجاز (%)</label><input type="number" id="cProgress" value="0" min="0" max="100"></div>
+      <button class="btn" onclick="addCase()">إنشاء ملف القضية</button>
+    </div>
+    <div class="card"><div class="min-h" style="margin-top:0">📋 قضاياك الحالية</div><div id="myCasesList"><div class="hint">جاري التحميل...</div></div></div>`;
+  loadMyCases();
+}
+
+window.addCase = async () => {
+  const u = window.currentUser;
+  const data = {
+    clientName: cClientName.value.trim(), clientEmail: cClientEmail.value.trim(),
+    fileNo: cFileNo.value.trim(), title: cTitle.value.trim(), court: cCourt.value.trim(),
+    stage: cStage.value.trim(), progress: parseInt(cProgress.value)||0,
+    lawyerId: u.uid, lawyerName: u.name, createdAt: serverTimestamp(),
+    stages: [{name:"1. قيد الدعوى",status:"done"},{name:"2. الإعلان والحضور",status:"done"},{name:"3. المرافعات والمحاضر",status:"now"},{name:"4. النطق بالحكم",status:""}]
+  };
+  if (!data.clientName || !data.title) return toast("أكمل الحقول الأساسية", true);
+  try { await addDoc(collection(db,"cases"), data); toast("✔ تم إنشاء ملف القضية"); loadMyCases(); }
+  catch (e) { toast("خطأ: "+e.message, true); }
+};
+
+async function loadMyCases() {
+  const snap = await getDocs(query(collection(db,"cases"), where("lawyerId","==",window.currentUser.uid)));
+  const list = document.getElementById("myCasesList");
+  if (snap.empty) { list.innerHTML = `<div class="hint">لا توجد قضايا بعد — أضف أول قضية من الأعلى</div>`; return; }
+  list.innerHTML = snap.docs.map(d=>{ const c=d.data(); return `
+    <div class="min-card" onclick="openCaseManager('${d.id}')">
+      <div class="min-top"><span class="t">${c.clientName||"—"}</span><span class="n">${c.fileNo||""}</span></div>
+      <div class="min-h">${c.title||""}</div><div class="min-date">${c.court||""} · ${c.stage||""}</div></div>`; }).join("");
+}
+
+window.openCaseManager = async (caseId) => {
+  const c = (await getDoc(doc(db,"cases",caseId))).data();
+  openModal(`
+    <h3>إدارة القضية: ${c.clientName}</h3><div class="sub">${c.fileNo} · ${c.title}</div>
+    <button class="btn" onclick="closeModal();openAddMinute('${caseId}')">➕ إضافة محضر جلسة</button>
+    <button class="btn" onclick="closeModal();openAddHearing('${caseId}')">📅 جدولة جلسة قادمة</button>
+    <button class="btn" onclick="closeModal();openAddActivity('${caseId}')">📝 إضافة حدث للسجل</button>
+    <button class="btn ghost" onclick="closeModal()">إغلاق</button>`);
+};
+
+window.openAddMinute = (caseId) => {
+  openModal(`
+    <h3>➕ إضافة محضر جلسة</h3>
+    <div class="fld"><label>رقم المحضر</label><input id="mNum" type="number" value="1"></div>
+    <div class="fld"><label>العنوان</label><input id="mTitle"></div>
+    <div class="fld"><label>التاريخ</label><input id="mDate" type="date"></div>
+    <div class="fld"><label>نص المحضر</label><textarea id="mBody"></textarea></div>
+    <div class="fld"><label>📎 صورة المحضر (اختياري)</label><input type="file" id="mFile" accept="image/*"></div>
+    <button class="btn" onclick="saveMinute('${caseId}')">حفظ المحضر</button>
+    <button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
+};
+
+window.saveMinute = async (caseId) => {
+  const data = { number: parseInt(mNum.value)||1, title: mTitle.value.trim(), date: mDate.value.trim(), body: mBody.value.trim(), createdAt: serverTimestamp() };
+  if (!data.title || !data.date) return toast("أكمل العنوان والتاريخ", true);
+  if (mFile.files[0]) {
+    toast("⏳ جاري رفع الصورة...");
+    try {
+      const fd = new FormData();
+      fd.append("image", mFile.files[0]);
+      fd.append("key", IMGBB_KEY);
+      const res = await fetch("https://api.imgbb.com/1/upload", { method:"POST", body: fd });
+      const result = await res.json();
+      if (result.success) data.imageUrl = result.data.url;
+      else return toast("فشل رفع الصورة", true);
+    } catch (e) { return toast("خطأ في رفع الصورة: "+e.message, true); }
+  }
+  try {
+    await addDoc(collection(db,"cases",caseId,"minutes"), data);
+    await addDoc(collection(db,"cases",caseId,"activity"), { when:"اليوم — الآن", what:`تم رفع محضر الجلسة رقم (${data.number})`, createdAt: serverTimestamp() });
+    toast("✔ تم حفظ المحضر"); closeModal(); loadMyCases();
+  } catch (e) { toast("خطأ: "+e.message, true); }
+};
+
+window.openAddHearing = (caseId) => {
+  openModal(`
+    <h3>📅 جدولة جلسة قادمة</h3>
+    <div class="fld"><label>التاريخ</label><input id="hDate" type="date"></div>
+    <div class="fld"><label>الوقت</label><input id="hTime" type="time"></div>
+    <div class="fld"><label>المكان / القاعة</label><input id="hRoom"></div>
+    <div class="fld"><label>عنوان الجلسة</label><input id="hTitle"></div>
+    <div class="fld"><label>ملاحظة للموكل</label><textarea id="hNote"></textarea></div>
+    <div class="fld"><label>التذكير</label><input id="hIn"></div>
+    <button class="btn" onclick="saveHearing('${caseId}')">حفظ الجلسة</button>
+    <button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
+};
+
+window.saveHearing = async (caseId) => {
+  const data = { date: hDate.value.trim(), time: hTime.value.trim(), room: hRoom.value.trim(), title: hTitle.value.trim(), note: hNote.value.trim(), in: hIn.value.trim(), createdAt: serverTimestamp() };
+  if (!data.date || !data.title) return toast("أكمل التاريخ والعنوان", true);
+  try {
+    await addDoc(collection(db,"cases",caseId,"hearings"), data);
+    await addDoc(collection(db,"cases",caseId,"activity"), { when:"اليوم — الآن", what:`تم جدولة جلسة جديدة: ${data.date}`, createdAt: serverTimestamp() });
+    toast("✔ تم جدولة الجلسة"); closeModal();
+  } catch (e) { toast("خطأ: "+e.message, true); }
+};
+
+window.openAddActivity = (caseId) => {
+  openModal(`
+    <h3>📝 إضافة حدث للسجل</h3>
+    <div class="fld"><label>الوقت</label><input id="aWhen"></div>
+    <div class="fld"><label>الحدث</label><textarea id="aWhat"></textarea></div>
+    <button class="btn" onclick="saveActivity('${caseId}')">حفظ</button>
+    <button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
+};
+
+window.saveActivity = async (caseId) => {
+  const data = { when: aWhen.value.trim(), what: aWhat.value.trim(), createdAt: serverTimestamp() };
+  if (!data.what) return toast("اكتب نص الحدث", true);
+  try { await addDoc(collection(db,"cases",caseId,"activity"), data); toast("✔ تم إضافة الحدث"); closeModal(); }
+  catch (e) { toast("خطأ: "+e.message, true); }
+};
+
+window.openModal = (html) => { modalBox.innerHTML = html; ov.classList.add("open"); };
+window.closeModal = () => ov.classList.remove("open");
+window.toast = (msg, err=false) => { const t=document.getElementById("toast"); t.textContent=msg; t.classList.toggle("err",err); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2500); };
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
